@@ -3,80 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>U.E. Rafael Valery Maza | Centro Educativo ? Nueva Esparta</title>
+  <title>U.E. Rafael Valery Maza | Portal Institucional ? Nueva Esparta</title>
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .galeria-portada-section {
-      padding-top: 8px;
-      padding-bottom: 48px;
-    }
-    .galeria-portada-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #d9e2ec;
-    }
-    .galeria-portada-head h2 {
-      margin: 0 0 4px 0;
-      font-size: 1.35rem;
-      color: #0f294a;
-      letter-spacing: -0.01em;
-    }
-    .galeria-portada-head p {
-      margin: 0;
-      color: #486581;
-      font-size: 0.95rem;
-    }
-    .galeria-grid-portada {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .galeria-card-inst {
-      background: #ffffff;
-      border: 1px solid #d9e2ec;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
-      display: flex;
-      flex-direction: column;
-    }
-    .galeria-card-inst img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-      background: #f0f4f8;
-    }
-    .galeria-card-body {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .galeria-card-titulo {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #0f294a;
-    }
-    .galeria-card-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: #486581;
-    }
-  </style>
 </head>
 <body>
   <div class="top-strip">
     <div class="container top-strip-inner">
       <span>U.E. Rafael Valery Maza ? Nueva Esparta, Venezuela</span>
-      <span>Atenci?n Escolar y Portal Acad?mico</span>
+      <span>Gesti?n Escolar y Portal Acad?mico Albor?n</span>
     </div>
   </div>
 
@@ -95,79 +29,77 @@
           <ul>
             <li><a href="index.html" class="active">Inicio</a></li>
             <li><a href="matricula.html">Matr?cula</a></li>
-            <li><a href="secretaria.html">Secretar?a y Contacto</a></li>
+            <li><a href="secretaria.html">Secretar?a</a></li>
           </ul>
         </nav>
       </div>
 
-      <a class="portal-link" href="https://portal-escolar-valery-maza.onrender.com" data-portal-link>Portal Acad?mico</a>
+      <a class="portal-link" href="https://portal-escolar-valery-maza.onrender.com" data-portal-link>Albor?n</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero-inst">
-      <div class="container hero-layout">
-        <div>
-          <span class="kicker">Centro Educativo ? Nueva Esparta</span>
-          <h1>Unidad Educativa Rafael Valery Maza</h1>
-          <p>
-            Portal institucional del centro con acceso directo a la solicitud de matr?cula y gesti?n acad?mica en Albor?n.
-          </p>
-          <div class="actions-row">
-            <a href="matricula.html" class="btn btn-primary">Solicitar Matr?cula</a>
-            <a href="https://portal-escolar-valery-maza.onrender.com" class="btn btn-outline" data-portal-link>Portal Acad?mico</a>
-          </div>
-        </div>
+  <section class="bienvenida-banner">
+    <div class="container">
+      <h1>?Bienvenidos a la U.E. Rafael Valery Maza!</h1>
+      <p>Portal informativo del centro educativo con acceso directo a la solicitud de matr?cula y al sistema acad?mico Albor?n.</p>
+    </div>
+  </section>
 
-        <aside class="side-box">
-          <h2>Accesos R?pidos</h2>
-          <ul class="meta-list">
-            <li><strong>Matr?cula en l?nea:</strong> Env?a la solicitud para revisi?n y aceptaci?n del centro.</li>
-            <li><strong>Portal Acad?mico:</strong> Revisa matr?culas, calificaciones, asistencia y horarios.</li>
-            <li><strong>Ubicaci?n:</strong> Estado Nueva Esparta, Venezuela.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+  <section class="accesos-rapidos">
+    <div class="container accesos-grid">
+      <a href="matricula.html" class="acceso-tile">
+        <strong>Matr?cula</strong>
+        <span>Env?a la solicitud de inscripci?n para revisi?n de la escuela.</span>
+      </a>
+      <a href="https://portal-escolar-valery-maza.onrender.com" class="acceso-tile" data-portal-link>
+        <strong>Albor?n</strong>
+        <span>Sistema de gesti?n acad?mica, alumnado, calificaciones y asistencia.</span>
+      </a>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container cards-3">
-        <article class="box">
-          <h3>Solicitud de Matr?cula</h3>
-          <p>Las familias registran los datos del alumno y la escuela revisa y decide si acepta la inscripci?n en el panel.</p>
-          <a href="matricula.html">Ir a Matr?cula ?</a>
-        </article>
-        <article class="box">
-          <h3>Gesti?n en Albor?n</h3>
-          <p>Control administrativo y acad?mico centralizado para el seguimiento escolar del centro educativo.</p>
-          <a href="https://portal-escolar-valery-maza.onrender.com" data-portal-link>Acceder a Albor?n ?</a>
-        </article>
-        <article class="box">
-          <h3>Vida Escolar</h3>
-          <p>Im?genes institucionales y actividades del centro publicadas directamente desde el panel administrativo.</p>
-        </article>
-      </div>
-    </section>
+  <main class="container main-layout">
+    <div>
+      <section class="panel-bloque">
+        <h2 class="bloque-titulo">Novedades</h2>
 
-    <section class="galeria-portada-section">
-      <div class="container">
-        <div class="galeria-portada-head">
-          <div>
-            <h2>Fotograf?as de la Instituci?n</h2>
-            <p>Im?genes publicadas autom?ticamente desde el panel de la escuela con su descripci?n.</p>
-          </div>
-        </div>
+        <article class="novedad-item">
+          <span class="novedad-fecha">Noviembre 2026</span>
+          <h3>Proceso de Solicitud de Matr?cula en L?nea</h3>
+          <p>Las familias pueden registrar los datos del estudiante desde la secci?n Matr?cula para que la direcci?n revise y acepte o rechace la solicitud en Albor?n.</p>
+        </article>
+
+        <article class="novedad-item">
+          <span class="novedad-fecha">A?o Escolar Activo</span>
+          <h3>Seguimiento Acad?mico y Avisos del Centro</h3>
+          <p>El profesorado y la coordinaci?n gestionan matr?culas, horarios, asistencia y avisos institucionales directamente en el panel de Albor?n.</p>
+        </article>
+      </section>
+
+      <section class="panel-bloque">
+        <h2 class="bloque-titulo">Fotograf?as de la Escuela</h2>
         <div id="gridGaleriaInicio" class="galeria-grid-portada">
           <p>Cargando fotograf?as de la escuela...</p>
         </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="sidebar-card">
+        <h3>Informaci?n del Centro</h3>
+        <ul class="sidebar-list">
+          <li><strong>Instituci?n:</strong> U.E. Rafael Valery Maza</li>
+          <li><strong>Ubicaci?n:</strong> Estado Nueva Esparta, Venezuela</li>
+          <li><strong>Gesti?n:</strong> Panel Acad?mico Albor?n</li>
+        </ul>
       </div>
-    </section>
+    </aside>
   </main>
 
   <footer class="site-footer">
     <div class="container top-strip-inner">
       <span><strong>U.E. Rafael Valery Maza</strong> ? Nueva Esparta, Venezuela</span>
-      <a href="https://portal-escolar-valery-maza.onrender.com" data-portal-link>Acceder al Portal Acad?mico</a>
+      <a href="https://portal-escolar-valery-maza.onrender.com" data-portal-link>Acceder a Albor?n</a>
     </div>
   </footer>
 
