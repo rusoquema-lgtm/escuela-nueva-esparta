@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería y Fotos | U.E. Rafael Valery Maza</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="left-cluster">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">RVM</span>
+          <span class="brand-title">
+            <strong>U.E. Rafael Valery Maza</strong>
+            <small>Galería Escolar</small>
+          </span>
+        </a>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="matricula.html">Matrícula</a></li>
+            <li><a href="secretaria.html">Secretaría y Contacto</a></li>
+            <li><a href="galeria.html" class="active">Galería y Fotos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="portal-link" href="https://portal-escolar-valery-maza.onrender.com/login" data-portal-link>Portal Académico</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="kicker">Vida Escolar</span>
+      <h1>Fotos de la Escuela y Actividades de Alumnos</h1>
+      <p>Sube fotografías de las instalaciones o de las actividades y jornadas realizadas por los estudiantes.</p>
+
+      <form id="formSubirFoto" class="form-box" style="max-width:640px;">
+        <div class="field">
+          <label for="foto_categoria">Tipo de Foto</label>
+          <select id="foto_categoria" name="categoria">
+            <option value="Alumnos">Alumnos en actividad</option>
+            <option value="Escuela">Instalaciones de la escuela</option>
+            <option value="Eventos">Actos y jornadas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="foto_titulo">Descripción breve *</label>
+          <input type="text" id="foto_titulo" name="titulo" required placeholder="Ej. Jornada deportiva en la cancha" />
+        </div>
+        <div class="field">
+          <label for="foto_archivo">Seleccionar imagen (JPG, PNG, WEBP) *</label>
+          <input type="file" id="foto_archivo" name="foto" accept="image/jpeg,image/png,image/webp,image/gif" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Subir Fotografía</button>
+        <p id="estadoFoto" class="status-msg" role="status"></p>
+      </form>
+
+      <div id="gridGaleria" class="gallery-grid"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

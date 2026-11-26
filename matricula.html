@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrícula | U.E. Rafael Valery Maza</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="left-cluster">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">RVM</span>
+          <span class="brand-title">
+            <strong>U.E. Rafael Valery Maza</strong>
+            <small>Solicitud de Matrícula</small>
+          </span>
+        </a>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="matricula.html" class="active">Matrícula</a></li>
+            <li><a href="secretaria.html">Secretaría y Contacto</a></li>
+            <li><a href="galeria.html">Galería y Fotos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="portal-link" href="https://portal-escolar-valery-maza.onrender.com/login" data-portal-link>Portal Académico</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 720px;">
+      <span class="kicker">Admisión y Registro</span>
+      <h1>Enviar Solicitud de Matrícula</h1>
+      <p>La solicitud se envía a la escuela para su revisión; el equipo directivo o de coordinación decide si la acepta o rechaza desde el portal.</p>
+
+      <form id="formMatriculaWeb" class="form-box" novalidate>
+        <div class="field">
+          <label for="cedula_escolar">Cédula Escolar *</label>
+          <input type="text" id="cedula_escolar" name="cedula_escolar" required placeholder="Ej. 11412345678" />
+        </div>
+        <div class="field">
+          <label for="nombres">Nombres del Alumno *</label>
+          <input type="text" id="nombres" name="nombres" required />
+        </div>
+        <div class="field">
+          <label for="apellidos">Apellidos del Alumno *</label>
+          <input type="text" id="apellidos" name="apellidos" required />
+        </div>
+        <div class="field">
+          <label for="sexo">Sexo *</label>
+          <select id="sexo" name="sexo" required>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="grado_ano">Grado / Año *</label>
+          <select id="grado_ano" name="grado_ano" required>
+            <option value="1er Año">1er Año</option>
+            <option value="2do Año">2do Año</option>
+            <option value="3er Año">3er Año</option>
+            <option value="4to Año">4to Año</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="seccion">Sección Solicitada *</label>
+          <select id="seccion" name="seccion" required>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="representante_legal">Madre / Padre / Representante Legal *</label>
+          <input type="text" id="representante_legal" name="representante_legal" required />
+        </div>
+        <div class="field">
+          <label for="numero_contacto">Teléfono de Contacto *</label>
+          <input type="text" id="numero_contacto" name="numero_contacto" required placeholder="Ej. 0414-0000000" />
+        </div>
+        <div class="field">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" />
+        </div>
+        <div class="field">
+          <label for="alergias">Alergias o Observaciones</label>
+          <input type="text" id="alergias" name="alergias" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Solicitud a la Escuela</button>
+        <p id="estadoMatriculaWeb" class="status-msg" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
