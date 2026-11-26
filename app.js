@@ -2,7 +2,7 @@ const BASE_API = "https://portal-escolar-valery-maza.onrender.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-portal-link]").forEach((el) => {
-    el.setAttribute("href", "https://portal-escolar-valery-maza.onrender.com/login");
+    el.setAttribute("href", BASE_API);
   });
 
   const formMat = document.getElementById("formMatriculaWeb");
