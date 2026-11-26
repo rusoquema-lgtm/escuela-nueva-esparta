@@ -1,5 +1,14 @@
 const BASE_API = "https://portal-escolar-valery-maza.onrender.com";
 
+function construirDescripcionFoto(foto) {
+  if (foto && foto.descripcion && String(foto.descripcion).trim()) {
+    return String(foto.descripcion).trim();
+  }
+  const titulo = (foto && foto.titulo) ? String(foto.titulo).trim() : "Actividad escolar";
+  const categoria = (foto && foto.categoria) ? String(foto.categoria).trim() : "Instituci?n";
+  return `Actividad de ${categoria.toLowerCase()} ? ${titulo} en la U.E. Rafael Valery Maza.`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-portal-link]").forEach((el) => {
     el.setAttribute("href", BASE_API);
@@ -35,57 +44,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const formFoto = document.getElementById("formSubirFoto");
-  const estadoFoto = document.getElementById("estadoFoto");
   const gridGaleria = document.getElementById("gridGaleria");
+  const gridGaleriaInicio = document.getElementById("gridGaleriaInicio");
 
-  async function cargarGaleria() {
-    if (!gridGaleria) return;
+  async function renderizarGaleriaEnContenedor(contenedor, esPortada) {
+    if (!contenedor) return;
     try {
       const resp = await fetch(`${BASE_API}/api/public/galeria`);
       const data = await resp.json();
       const fotos = data.fotos || [];
       if (!fotos.length) {
-        gridGaleria.innerHTML = "<p>Aún no hay fotografías publicadas en la galería.</p>";
+        contenedor.innerHTML = "<p>A?n no hay fotograf?as publicadas en la galer?a.</p>";
         return;
       }
-      gridGaleria.innerHTML = fotos.map((f) => `
-        <article class="photo-card">
-          <img src="${f.url}" alt="${f.titulo}" />
-          <div class="photo-caption">${f.titulo}</div>
-        </article>
-      `).join("");
+      if (esPortada) {
+        contenedor.innerHTML = fotos.map((f) => {
+          const desc = construirDescripcionFoto(f);
+          return `
+            <article class="galeria-card-inst">
+              <img src="${f.url}" alt="${f.titulo}" loading="lazy" />
+              <div class="galeria-card-body">
+                <h3 class="galeria-card-titulo">${f.titulo}</h3>
+                <p class="galeria-card-desc">${desc}</p>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        contenedor.innerHTML = fotos.map((f) => {
+          const desc = construirDescripcionFoto(f);
+          return `
+            <article class="photo-card">
+              <img src="${f.url}" alt="${f.titulo}" />
+              <div class="photo-caption"><strong>${f.titulo}</strong><br/><span>${desc}</span></div>
+            </article>
+          `;
+        }).join("");
+      }
     } catch (err) {
-      gridGaleria.innerHTML = "<p>Conecta el servidor de la escuela para ver las fotos.</p>";
+      contenedor.innerHTML = "<p>No se pudieron cargar las fotograf?as en este momento.</p>";
     }
   }
 
-  if (formFoto && estadoFoto) {
-    cargarGaleria();
-    formFoto.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      estadoFoto.style.color = "#0f3d6e";
-      estadoFoto.textContent = "Subiendo fotografía...";
-      const fd = new FormData(formFoto);
-      try {
-        const resp = await fetch(`${BASE_API}/api/public/galeria`, {
-          method: "POST",
-          body: fd,
-        });
-        const data = await resp.json();
-        if (!resp.ok) {
-          estadoFoto.style.color = "#b42318";
-          estadoFoto.textContent = data.detail || "No se pudo subir la imagen.";
-          return;
-        }
-        estadoFoto.style.color = "#0f3d6e";
-        estadoFoto.textContent = data.mensaje || "Foto publicada.";
-        formFoto.reset();
-        cargarGaleria();
-      } catch (err) {
-        estadoFoto.style.color = "#b42318";
-        estadoFoto.textContent = "Error al conectar para subir la fotografía.";
-      }
-    });
-  }
+  renderizarGaleriaEnContenedor(gridGaleria, false);
+  renderizarGaleriaEnContenedor(gridGaleriaInicio, true);
 });
