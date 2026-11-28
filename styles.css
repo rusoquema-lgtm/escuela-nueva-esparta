@@ -702,18 +702,14 @@ body {
   }
 }
 /* === ALBORAN STICKER TOP-RIGHT === */
-.fachada-izquierda-fila {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
+.fachada-izquierda-section {
+  position: relative;
 }
 
 .fachada-izquierda-media {
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  flex: 1 1 320px;
 }
 
 .fachada-izquierda-media img {
@@ -724,8 +720,10 @@ body {
   object-fit: cover;
 }
 
-.alboran-sticker-logo.alboran-sticker-izquierda {
-  position: static;
+.alboran-sticker-logo.alboran-sticker-fuera {
+  position: absolute;
+  top: 0;
+  right: 1rem;
   z-index: 5;
   display: inline-flex;
   align-items: center;
@@ -743,8 +741,8 @@ body {
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.alboran-sticker-logo.alboran-sticker-izquierda:hover,
-.alboran-sticker-logo.alboran-sticker-izquierda:focus-visible {
+.alboran-sticker-logo.alboran-sticker-fuera:hover,
+.alboran-sticker-logo.alboran-sticker-fuera:focus-visible {
   transform: translateY(-2px) scale(1.03);
   background: #0b2545;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
