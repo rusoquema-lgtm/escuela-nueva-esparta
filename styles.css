@@ -638,3 +638,41 @@ body {
   max-width: 100%;
   height: auto;
 }
+
+/* === CIRCULITO RVM EN CABECERA === */
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #134074;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* === CINTILLO TIPO CABEZAL SUPERIOR COMPLETO === */
+.cintillo-institucional {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #d9e2ec;
+  padding: 0;
+  margin: 0;
+}
+
+.cintillo-inner {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cintillo-inner img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
